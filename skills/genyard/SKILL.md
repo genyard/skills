@@ -7,6 +7,8 @@ description: Use Genyard, through the `geny` CLI, for each task that generates a
 
 `geny --help` gives each command, each term, and each exit code.
 
+Each step of this skill is one `geny` command, alone in its call. Your first call is `geny whoami`. `geny` reads each input file from its path, so do not examine the files with another tool. If your harness refuses a call, do not stop: continue with the next `geny` step. If you cannot sign in, stop and tell the person. Do not make the file another way.
+
 - If the shell does not find `geny`, do the section Install of [`references/setup.md`](references/setup.md), then continue here.
 - If `geny` ends with exit code 8, or refuses a command or a flag of this skill as incorrect usage, do the section Upgrade of [`references/setup.md`](references/setup.md), then continue here.
 
@@ -33,7 +35,7 @@ When the person names an Organization, run `geny org list` and find its ID. If i
 
 Use the default Model, unless the person names a Model.
 
-Put each value of the task in the document. The document is ready when step 1 of Generate ends with exit code 0.
+Put each value of the task in the document. Put a file in an input of a Single with `geny single upload <single-id> <file> --input <input>`. The document is ready when step 1 of Generate ends with exit code 0.
 
 Work on a Single or a Canvas that you made in this session, or on one that the person names. The lists show the documents of each Member of the Organization. Delete a document of this session only when it has no generation and you do not use it.
 
