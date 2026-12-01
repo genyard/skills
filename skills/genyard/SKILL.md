@@ -28,12 +28,10 @@ When the person names an Organization, run `geny org list` and find its ID. If i
 
 ## Document
 
-`geny job-types` shows each Job type with its inputs, its outputs, and its Models. It needs no sign-in. Take the Job type whose inputs and output are those of the task.
+`geny models` shows each Model with its Job type, its Inputs, and its output. `geny models <model>` shows all the Inputs, the Settings, and the rules of a Model. They need no sign-in. If the person names a Model, find its Model string in `geny models`, run `geny models <model>`, and use the entry whose Job type agrees with the task. If the person names no Model, examine the Models of `geny models` in their order. For each Model whose Job type, Inputs, and output agree with the task, run `geny models <model>`. Use the first Model whose rules and Settings also agree with the task.
 
-- One Job type makes the result: use a Single. `geny single --help` gives its commands.
-- Two or more Job types make the result, and the output of one is the input of the next: use a Canvas. `geny canvas --help` gives its commands. Start from the Template that has the Job nodes of the task: `geny template list`, then `geny template get <template-id>`.
-
-Use the default Model, unless the person names a Model.
+- One Job makes the result: use a Single. `geny single --help` gives its commands.
+- Two or more Jobs make the result, and the output of one is the input of the next: use a Canvas. `geny canvas --help` gives its commands. Start from the Template that has the Job nodes of the task: `geny template list`, then `geny template get <template-id>`. If no Template has them, write a new Canvas document.
 
 Put each value of the task in the document. Put a file in an input of a Single with `geny single upload <single-id> <file> --input <input>`. The document is ready when step 1 of Generate ends with exit code 0.
 
