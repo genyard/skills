@@ -35,7 +35,7 @@ When the person names an Organization, run `geny org list` and find its ID. If i
 
 Put each value of the task in the document. Put a file in an input of a Single with `geny single upload <single-id> <file> --input <input>`. The document is ready when step 1 of Generate ends with exit code 0.
 
-Work on a Single or a Canvas that you made in this session, or on one that the person names. The lists show the documents of each Member of the Organization. Delete a document of this session only when it has no generation and you do not use it.
+Work on a Single or a Canvas that you made in this session, or on one that the person names. The lists show the documents of each Member of the Organization. `geny single list --job-type video` lists only the video Singles. Give the Job type of the task to `--job-type`. `geny single counts` gives the number of Singles of each Job type. Delete a document of this session only when it has no generation and you do not use it. Add `--force` to the delete only when the person tells you to delete a document that has a generation. Then tell the person the purge time that `geny` prints. Until that time, `geny single restore <single-id>` or `geny canvas restore <canvas-id>` gives the document back.
 
 ## Generate
 
