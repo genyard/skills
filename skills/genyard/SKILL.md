@@ -13,7 +13,7 @@ Run each command yourself, and use simple words with the person.
 - If `geny` has no binary for this system, or you have no shell, do [`references/mcp.md`](references/mcp.md).
 - For a task that this skill does not cover, read the index https://www.genyard.ai/docs/llms.txt, then one `.md` page that it lists. Skip `llms-full.txt`.
 
-Each step of this skill is one `geny` command, alone in its call. Your first call is `geny whoami`. `geny` reads each input file from its path, so do not examine the files with another tool. If your harness refuses a call, tell the person what it does and why; the person decides. If you cannot sign in, stop and tell the person. Do not make the file another way.
+Each step is one `geny` command, alone in its call. First run `geny whoami`. `geny` reads each input file from its path, so do not examine the files with another tool. If your harness refuses a call, do not do it another way: stop, and tell the person what it does and why. If you cannot sign in, stop and tell the person. Do not make the file another way.
 
 ## Sign in
 

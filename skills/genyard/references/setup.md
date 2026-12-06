@@ -61,7 +61,7 @@ Do this section one time for each refused command.
 
 Each CLI version of `geny` holds its own skill.
 
-1. Run `geny skill install`. It writes the skill of the installed `geny`, and it prints each path with the result. If the command fails, continue, and give its output to the person in your report.
+1. Run `geny skill install`. It writes the skill that is inside the installed `geny`, with no download, and it prints each path with the result. If the command fails, continue, and give its output to the person in your report.
 2. If the output says that the command wrote or replaced the skill, the text that you read before is of a different CLI version. Read `SKILL.md` again at a path of the output, and use it in place of the skill text that you read before. The rules of your harness and of the person stay in effect.
 
 ## Other install tasks
