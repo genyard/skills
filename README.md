@@ -36,4 +36,8 @@ The skill tells the agent how to install `geny`.
 - [Genyard CLI](https://github.com/genyard/cli)
 - [Genyard](https://genyard.ai)
 
+## License
+
+[MIT](LICENSE)
+
 A pipeline writes this repo. Each commit names its CLI version. A change that a person makes here is lost.

@@ -7,7 +7,7 @@ This file installs `geny`, the Genyard CLI, upgrades it, and gives you the skill
 Do this section when the person asks you to set up Genyard. Run each command yourself: the person only approves and signs in. Your messages give the person only what the person must do or approve, in simple words. Keep each path, shell file, `PATH` change, and exit code out of your messages, unless the person must act on it or asks for it: the person has no terminal step to do. The setup is complete when `geny whoami` ends with exit code 0 and you told the person that Genyard is ready.
 
 1. Run `geny --version`. If the shell does not find `geny`, do the section "Install".
-2. Run `geny whoami`. Exit code 2: do the section "Sign in" of `SKILL.md`, then run `geny whoami` again. A different exit code than 0: give the output to the person in simple words, and stop.
+2. Run `geny whoami`. Exit code 2: do the section "Sign in" of `SKILL.md`, then run `geny whoami` again. When you give the sign-in URL, also tell the person that the URL goes on to the page of our sign-in service, on a different host. A different exit code than 0: give the output to the person in simple words, and stop.
 3. When `geny whoami` ends with exit code 0, tell the person that Genyard is ready, and give one example of a request, for example "Make an image of a red bicycle on a beach." This message has only these two parts.
 
 ## Install

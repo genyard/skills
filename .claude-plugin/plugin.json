@@ -7,5 +7,6 @@
   },
   "homepage": "https://genyard.ai",
   "repository": "https://github.com/genyard/skills",
-  "keywords": ["genyard", "image", "video", "speech", "skill"]
+  "keywords": ["genyard", "image", "video", "speech", "skill"],
+  "license": "MIT"
 }
