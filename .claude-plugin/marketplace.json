@@ -1,0 +1,16 @@
+{
+  "name": "genyard",
+  "description": "The Genyard skill: generate an image, a video, or speech with Genyard.",
+  "owner": {
+    "name": "Genyard",
+    "url": "https://genyard.ai"
+  },
+  "plugins": [
+    {
+      "name": "genyard",
+      "source": "./",
+      "description": "Generate an image, a video, or speech with Genyard, through the geny CLI.",
+      "category": "productivity"
+    }
+  ]
+}

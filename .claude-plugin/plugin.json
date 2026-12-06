@@ -1,0 +1,11 @@
+{
+  "name": "genyard",
+  "description": "Generate an image, a video, or speech with Genyard, through the geny CLI.",
+  "author": {
+    "name": "Genyard",
+    "url": "https://genyard.ai"
+  },
+  "homepage": "https://genyard.ai",
+  "repository": "https://github.com/genyard/skills",
+  "keywords": ["genyard", "image", "video", "speech", "skill"]
+}

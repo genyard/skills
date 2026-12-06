@@ -4,22 +4,29 @@ This skill teaches an agent to generate an image, a video, or speech with Genyar
 
 ## Install
 
-On a machine that has `geny`:
+With the skills CLI. It installs the skill in your home directory, for the agents that it selects:
 
 ```sh
-geny skill install
+npx -y skills add genyard/skills --skill genyard -g -y
 ```
 
-On a machine that has no `geny`:
+In Claude Code, from the plugin marketplace of this repo:
+
+```text
+/plugin marketplace add genyard/skills
+/plugin install genyard@genyard
+```
+
+With the GitHub CLI:
 
 ```sh
 gh skill install genyard/skills genyard
 ```
 
-Or:
+On a machine that has `geny`:
 
 ```sh
-npx skills add genyard/skills
+geny skill install
 ```
 
 The skill tells the agent how to install `geny`.

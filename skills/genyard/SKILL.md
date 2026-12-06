@@ -7,16 +7,17 @@ description: Use Genyard, through the `geny` CLI, for each task that generates a
 
 `geny --help` gives each command, each term, and each exit code.
 
-Each step of this skill is one `geny` command, alone in its call. Your first call is `geny whoami`. `geny` reads each input file from its path, so do not examine the files with another tool. If your harness refuses a call, do not stop: continue with the next `geny` step. If you cannot sign in, stop and tell the person. Do not make the file another way.
+Run each command yourself, and use simple words with the person.
 
-- If the shell does not find `geny`, do the section Install of [`references/setup.md`](references/setup.md), then continue here.
-- If `geny` ends with exit code 8, or refuses a command or a flag of this skill as incorrect usage, do the section Upgrade of [`references/setup.md`](references/setup.md), then continue here.
+- To set up Genyard, or when `geny` is missing, ends with exit code 8, or refuses a command or flag of this skill as incorrect usage: do the matching section of [`references/setup.md`](references/setup.md), then continue here.
+- If `geny` has no binary for this system, or you have no shell, do [`references/mcp.md`](references/mcp.md).
+- For a task that this skill does not cover, read the index https://www.genyard.ai/docs/llms.txt, then one `.md` page that it lists. Skip `llms-full.txt`.
+
+Each step of this skill is one `geny` command, alone in its call. Your first call is `geny whoami`. `geny` reads each input file from its path, so do not examine the files with another tool. If your harness refuses a call, tell the person what it does and why; the person decides. If you cannot sign in, stop and tell the person. Do not make the file another way.
 
 ## Sign in
 
-`geny whoami` shows the session. Exit code 0: go to Document. Exit code 2: sign in.
-
-Sign in: run `geny login` yourself, in the background. It prints a URL and a code. Give them to the person in a message, then wait until the command ends.
+`geny whoami` shows the session. Exit code 0: go to Document. Exit code 2: run `geny login` yourself, in the background. It prints a URL and a code. Give them to the person in a message, then wait until the command ends.
 
 Each run of `geny login` has a new code. If it ends with no session, run it one more time, then stop and tell the person.
 
@@ -28,14 +29,14 @@ When the person names an Organization, run `geny org list` and find its ID. If i
 
 ## Document
 
-`geny models` shows each Model with its Job type, its Inputs, and its output. `geny models <model>` shows all the Inputs, the Settings, and the rules of a Model. They need no sign-in. If the person names a Model, find its Model string in `geny models`, run `geny models <model>`, and use the entry whose Job type agrees with the task. If the person names no Model, examine the Models of `geny models` in their order. For each Model whose Job type, Inputs, and output agree with the task, run `geny models <model>`. Use the first Model whose rules and Settings also agree with the task.
+`geny models` shows each Model with its Job type, its Inputs, and its output. `geny models <model>` shows all the Inputs, the Settings, and the rules of a Model. If the person names a Model, find its Model string in `geny models`, run `geny models <model>`, and use the entry whose Job type agrees with the task. If the person names no Model, examine the Models of `geny models` in their order. For each Model whose Job type, Inputs, and output agree with the task, run `geny models <model>`. Use the first Model whose rules and Settings also agree with the task.
 
 - One Job makes the result: use a Single. `geny single --help` gives its commands.
 - Two or more Jobs make the result, and the output of one is the input of the next: use a Canvas. `geny canvas --help` gives its commands. Start from the Template that has the Job nodes of the task: `geny template list`, then `geny template get <template-id>`. If no Template has them, write a new Canvas document.
 
 Put each value of the task in the document. Put a file in an input of a Single with `geny single upload <single-id> <file> --input <input>`. The document is ready when step 1 of Generate ends with exit code 0.
 
-Work on a Single or a Canvas that you made in this session, or on one that the person names. The lists show the documents of each Member of the Organization. `geny single list --job-type video` lists only the video Singles. Give the Job type of the task to `--job-type`. `geny single counts` gives the number of Singles of each Job type. Delete a document of this session only when it has no generation and you do not use it. Add `--force` to the delete only when the person tells you to delete a document that has a generation. Then tell the person the purge time that `geny` prints. Until that time, `geny single restore <single-id>` or `geny canvas restore <canvas-id>` gives the document back.
+Work on a Single or a Canvas that you made in this session, or on one that the person names. The lists show the documents of each Member of the Organization. Give the Job type of the task to `--job-type` of `geny single list`. Delete a document of this session only when it has no generation and you do not use it. Add `--force` to the delete only when the person tells you to delete a document that has a generation. Then tell the person the purge time that `geny` prints. Until that time, `geny single restore <single-id>` or `geny canvas restore <canvas-id>` gives the document back.
 
 ## Generate
 
@@ -52,4 +53,4 @@ No Chain ID after a generate: `geny single show <single-id>` lists each Variant.
 
 Exit code 4: the engine made its own retries. Generate again only after you changed what the error names. If it names nothing that you can change, give the error code and the Job ID to the person.
 
-Stop with `geny chain stop <chain-id>` when the person asks, or when you started a Chain that the person did not ask for. A long wait is normal and needs no stop. If you end before the Chain ends, give the Chain ID to the person and say that the work continues.
+Stop with `geny chain stop <chain-id>` when the person asks, or when you started a Chain that the person did not ask for. If you end before the Chain ends, give the Chain ID to the person and say that the work continues.
