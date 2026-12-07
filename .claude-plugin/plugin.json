@@ -7,6 +7,16 @@
   },
   "homepage": "https://genyard.ai",
   "repository": "https://github.com/genyard/skills",
-  "keywords": ["genyard", "image", "video", "speech", "skill"],
-  "license": "MIT"
+  "keywords": [
+    "genyard",
+    "image",
+    "video",
+    "speech",
+    "skill"
+  ],
+  "license": "MIT",
+  "documentationUrl": "https://www.genyard.ai/docs/",
+  "privacyPolicyUrl": "https://www.genyard.ai/privacy/",
+  "termsOfServiceUrl": "https://www.genyard.ai/terms/",
+  "version": "0.3.9"
 }

@@ -31,10 +31,17 @@ geny skill install
 
 The skill tells the agent how to install `geny`.
 
+## Your data
+
+The skill sends your prompts to the Genyard API. It sends the photos, audio, and video that you give it to the storage of your Organization. It does this through `geny`, or through the Genyard MCP server at `https://mcp.genyard.ai` when `geny` cannot run. The [privacy policy](https://www.genyard.ai/privacy/) tells who controls these files and how long Genyard keeps them.
+
 ## Links
+
 
 - [Genyard CLI](https://github.com/genyard/cli)
 - [Genyard](https://genyard.ai)
+- [Genyard docs](https://www.genyard.ai/docs/)
+- [Terms](https://www.genyard.ai/terms/)
 
 ## License
 
