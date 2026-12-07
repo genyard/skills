@@ -4,11 +4,32 @@ This file installs `geny`, the Genyard CLI, upgrades it, and gives you the skill
 
 ## Setup
 
-Do this section when the person asks you to set up Genyard. Run each command yourself: the person only approves and signs in. Your messages give the person only what the person must do or approve, in simple words. Keep each path, shell file, `PATH` change, and exit code out of your messages, unless the person must act on it or asks for it: the person has no terminal step to do. The setup is complete when `geny whoami` ends with exit code 0 and you told the person that Genyard is ready.
+Do this section when the person asks you to set up Genyard. Run each command yourself: the person only approves and signs in. Your messages give the person only what the person must do or approve, in simple words. Keep each path, shell file, `PATH` change, and exit code out of your messages, unless the person must act on it or asks for it: the person has no terminal step to do. The setup is complete when `geny org list` ends with exit code 0 and you told the person that Genyard is ready.
 
 1. Run `geny --version`. If the shell does not find `geny`, do the section "Install".
-2. Run `geny whoami`. Exit code 2: do the section "Sign in" of `SKILL.md`, then run `geny whoami` again. When you give the sign-in URL, also tell the person that the URL goes on to the page of our sign-in service, on a different host. A different exit code than 0: give the output to the person in simple words, and stop.
-3. When `geny whoami` ends with exit code 0, tell the person that Genyard is ready, and give one example of a request, for example "Make an image of a red bicycle on a beach." This message has only these two parts.
+2. Run `geny org list`. Genyard checks the sign-in or the API key.
+   - Exit code 2, and the output tells you to run `geny login`: do the section "Sign-in choice".
+   - Exit code 2, and the output says that an API key starts with `sk_`: tell the person to copy the key again, with no spaces, then to open the agent app again. Stop.
+   - Exit code 8, or a different exit code 2: do the section "Upgrade", then do this step again.
+   - A different exit code than 0: give the output to the person in simple words, and stop.
+3. Tell the person that Genyard is ready, and give one example of a request, for example "Make an image of a red bicycle on a beach." This message has only these two parts.
+
+## Sign-in choice
+
+1. Ask the person, with your advice, for example:
+
+   "How do you want me to connect to Genyard?
+   1. Sign in with your browser. This is best when you work with me. When the sign-in ends, I give you a new link.
+   2. An API key. This is best for work that runs when nobody is present. You select how long the key stays valid."
+
+   Advise the browser, unless the work runs when nobody is present.
+2. Browser: do the section "Sign in" of `SKILL.md`. When you give the sign-in URL, also tell the person that the URL goes on to the page of our sign-in service, on a different host. Then do step 2 of "Setup" again.
+3. API key: give the person these steps, one at a time:
+   1. Open https://studio.genyard.ai and sign in. Select **Settings** at the top, then **API keys**. The key works only for this Organization.
+   2. Select **Create API key**. Type a name, and select an expiration. **Never** is best for work of many days. Then select **Create API key**. Copy the key: the Studio shows it only one time.
+   3. Put the key in the variable `GENYARD_API_KEY` where your agent app runs. Then close the agent app and open it again.
+
+   For step 3, tell the person where your agent app reads its variables. Tell the person to keep the key out of the chat, and to ask for the setup of Genyard again after that. Then stop: the app gets the key only when it starts.
 
 ## Install
 
