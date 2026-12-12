@@ -5,7 +5,9 @@ The Genyard MCP server, at `https://mcp.genyard.ai`, does the work of `geny` as 
 - `geny` has no binary for this system.
 - You have no shell.
 
-The setup is complete when the person is signed in to the server. Then tell the person that Genyard is ready, and use the Genyard tools in place of `geny`.
+The setup is complete when the person is signed in to the server. Then tell the person that Genyard is ready, and use the Genyard tools in place of `geny`. When a tool gives an error with a Next line, do what the Next line says.
+
+If Genyard says that the Organization is ready, or the agent app cannot connect after the first sign-in, tell the person to disconnect Genyard and connect it again.
 
 ## You have a shell
 
