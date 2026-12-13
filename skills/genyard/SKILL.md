@@ -47,7 +47,7 @@ Each generate starts Jobs that use GPU time. Run it one time for each result tha
 3. Wait: `geny chain watch <chain-id> --timeout 90`. Keep `--timeout` below the command time limit of your harness. Exit code 5: the Chain continues, run it again. A Job can stay `queued` many minutes while a GPU starts. The wait is complete at exit code 0, 4, or 6.
 4. Download: `geny chain show <chain-id>` gives each Job ID. `geny job download <job-id> -o <path>` writes the file. Use the path that the person named, or the working directory. The task is complete when the file is on disk and the person has its path.
 
-`insufficient_credits`: run `geny wallet show`, tell the person, and stop. `price_changed`: do step 1 again.
+`insufficient_credits`: run `geny wallet show` and tell the person. If they want more Credits, ask for a USD amount, run `geny top-up start <usd>`, give the link, and stop. `price_changed`: do step 1 again.
 
 A Canvas uses the same steps with `geny canvas generate <canvas-id> <node-id>`.
 
