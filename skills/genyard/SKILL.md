@@ -5,27 +5,31 @@ description: Use Genyard, through the `geny` CLI, for each task that generates a
 
 # Genyard
 
-`geny --help` gives each command, each term, and each exit code.
+For generation, start with `geny whoami` (Sign in). Pass input paths directly to `geny`. Only `geny` checks or reads inputs. Deliver only Genyard Job output. If these steps fail, stop and tell the person. Never make a local substitute.
 
-Run each command yourself, and use simple words with the person.
+Run each `geny` command alone in its call. Never add a command to print the exit code. If the harness refuses a call, stop. Explain the call and its purpose. Do not work around the refusal.
+
+`geny --help` lists commands, terms, and exit codes.
+
+Use simple words with the person. Run each command yourself except the command with `--consent`. Only the person who pays can agree.
 
 - To set up Genyard, or when `geny` is missing, ends with exit code 8, or refuses a command or flag of this skill as incorrect usage: do the matching section of [`references/setup.md`](references/setup.md), then continue here.
 - If `geny` has no binary for this system, or you have no shell, do [`references/mcp.md`](references/mcp.md).
 - For a task that this skill does not cover, read the index https://www.genyard.ai/docs/llms.txt, then one `.md` page that it lists. Skip `llms-full.txt`.
 
-Each step is one `geny` command, alone in its call. First run `geny whoami`. `geny` reads each input file from its path, so do not examine the files with another tool. If your harness refuses a call, do not do it another way: stop, and tell the person what it does and why. If you cannot sign in, stop and tell the person. Do not make the file another way.
-
 ## Sign in
 
-`geny whoami` shows the session. Exit code 0: go to Document. Exit code 2: run `geny login` yourself, in the background. It prints a URL and a code. Give them to the person in a message, then wait until the command ends.
+1. First run only `geny whoami`.
+2. If it uses an API key or shows a Member without a sign-in request, go to Organization. If it asks you to sign in, run `geny login` in the background. Send the URL and code to the person immediately. Wait for it to end.
+3. If it ends without a session, run `geny login` once more and send the new URL and code. If that fails, stop and tell the person. After sign-in, go to Organization.
 
-Each run of `geny login` has a new code. If it ends with no session, run it one more time, then stop and tell the person.
-
-An API key is a secret. It stays in `GENYARD_API_KEY`: do not print it, do not write it to a file, and do not put it in a command.
+Keep the API key in `GENYARD_API_KEY`. Never print it or put it in a file or command.
 
 ## Organization
 
 When the person names an Organization, run `geny org list` and find its ID. If it is not the active one, run `geny org use <organization-id>`. It changes the Organization for each `geny` process on this computer, so do it only when the person asks. If the list does not have the name, or has it two times, show the list to the person and ask.
+
+For a request about auto-recharge or a Saved card, follow [Credits](references/credits.md). For generation, go to Document.
 
 ## Document
 
@@ -47,7 +51,7 @@ Each generate starts Jobs that use GPU time. Run it one time for each result tha
 3. Wait: `geny chain watch <chain-id> --timeout 90`. Keep `--timeout` below the command time limit of your harness. Exit code 5: the Chain continues, run it again. A Job can stay `queued` many minutes while a GPU starts. The wait is complete at exit code 0, 4, or 6.
 4. Download: `geny chain show <chain-id>` gives each Job ID. `geny job download <job-id> -o <path>` writes the file. Use the path that the person named, or the working directory. The task is complete when the file is on disk and the person has its path.
 
-`insufficient_credits`: run `geny wallet show` and tell the person. If they want more Credits, ask for a USD amount, run `geny top-up start <usd>`, give the link, and stop. `price_changed`: do step 1 again.
+For `insufficient_credits`, follow [Credits](references/credits.md). `price_changed`: do step 1 again.
 
 A Canvas uses the same steps with `geny canvas generate <canvas-id> <node-id>`.
 
